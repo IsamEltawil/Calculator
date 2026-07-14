@@ -1,0 +1,86 @@
+#CalcShape
+{
+    position: relative;
+    Width: 400px;
+    Height: 600px;
+    border: 1px solid black ;
+    top: 12%;
+    left: 30%;
+    border-radius: 20px;
+    background-color: wheat;
+}
+
+#CalcScreen
+{
+    position: absolute;
+    width: 350px;
+    height: 150px;
+    border: 1px solid black;
+    left: 6%;
+    top: 3%;
+    border-radius: 20px;
+    background-color: white;
+
+}
+
+#calc
+{
+    position: absolute;
+    top: 60%;
+    left: 5%;
+    font-size: 30px;
+}
+
+#buttons
+{
+    position: absolute;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px;                           
+    
+    width: 300px;                        
+    height: 400px;
+
+    top: 30%;
+    left: 20%;
+    
+}
+
+#Clear
+{
+    position:absolute;
+    width: 50px;
+    height: 50px;
+    left: 81%;
+    top: 35%;
+    border-radius: 100%;
+}
+
+#equals
+{
+     position:absolute;
+    width: 80px;
+    height: 50px;
+    left: 78%;
+    top: 85%;
+    border-radius: 10%;
+}
+
+#Multiply
+{
+    position:absolute;
+    width: 68px;
+    height: 93px;
+    left: 79%;
+    top: 47%;
+    
+}
+
+#divide
+{
+    position:absolute;
+    width: 68px;
+    height: 93px;
+    left: 79%;
+    top: 64.5%;
+}
