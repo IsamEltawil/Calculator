@@ -21,9 +21,37 @@ let decision = Number(Calc.textContent);
 
 Equals.onclick = function()
 {
-    
-   const equals = eval(Calc.textContent)
-   Calc.textContent = equals;
+
+    let numbers = decision.split(" ");
+    let firstNum = Number(numbers[0]);
+
+    if(numbers.at(-1) !== "+" && numbers.at(-1) !== "-" && numbers.at(-1) !== "*" || numbers.at(-1) !== "/")
+    {
+    for(let i = 1; i < numbers.length; i++)
+    {
+        if(numbers[i] == "+")
+        {
+            firstNum += Number(numbers[i + 1]);
+        }
+        else if(numbers[i] == "-")
+        {
+            firstNum -= Number(numbers[i + 1]);
+        }
+        if(numbers[i] == "*")
+        {
+            firstNum *= Number(numbers[i + 1]);
+        }
+        if(numbers[i] == "/")
+        {
+            firstNum /= Number(numbers[i + 1]);
+        }
+        
+        
+    }
+    }
+
+    Calc.textContent = firstNum;
+   
 }
 
 
