@@ -25,7 +25,7 @@ Equals.onclick = function()
     let numbers = decision.split(" ");
     let firstNum = Number(numbers[0]);
 
-    if(numbers.at(-1) !== "+" && numbers.at(-1) !== "-" && numbers.at(-1) !== "*" || numbers.at(-1) !== "/")
+    if(numbers.at(-1) !== "+" && numbers.at(-1) !== "-" && numbers.at(-1) !== "*" && numbers.at(-1) !== "/")
     {
     for(let i = 1; i < numbers.length; i++)
     {
@@ -204,7 +204,7 @@ Zero.onclick = function()
 clear.onclick = function()
 {
     Calc.textContent = "";
-    decision = Number(Calc);
+   
 }
 
 
