@@ -16,16 +16,15 @@ const Minus = document.getElementById("minus");
 const Divide = document.getElementById("divide");
 const multiply = document.getElementById("Multiply");
 
-let decision = Number(Calc.textContent);
-
+Calc.textContent = 0;
 
 Equals.onclick = function()
 {
-
-    let numbers = decision.split(" ");
+    let expression = Calc.textContent;
+    let numbers = expression.split(" ");
     let firstNum = Number(numbers[0]);
 
-    if(numbers.at(-1) !== "+" && numbers.at(-1) !== "-" && numbers.at(-1) !== "*" && numbers.at(-1) !== "/")
+    if(numbers.at(-1) && numbers.at(-1) !== "+" && numbers.at(-1) !== "-" && numbers.at(-1) !== "*" && numbers.at(-1) !== "/")
     {
     for(let i = 1; i < numbers.length; i++)
     {
@@ -48,9 +47,14 @@ Equals.onclick = function()
         
         
     }
+        Calc.textContent = firstNum;
+    }
+    else
+    {
+        Calc.textContent = "Error";
     }
 
-    Calc.textContent = firstNum;
+    
    
 }
 
@@ -58,34 +62,22 @@ Equals.onclick = function()
 
 Plus.onclick = function()
 { 
-        if(!Number.isNaN(decision) && Calc.textContent.split(""))
-    {
-        Calc.textContent += " + "
-    }
+    Calc.textContent += " + ";
 }
 
 Minus.onclick = function()
 {
-        if(!Number.isNaN(decision) )
-    {
-        Calc.textContent += " - "
-    }
+    Calc.textContent += " - ";
 }
 
 Divide.onclick = function()
 {
-    if(!Number.isNaN(decision) )
-    {
-        Calc.textContent += " / "
-    }
+    Calc.textContent += " / ";
 }
 
 multiply.onclick = function()
 {
-    if(!Number.isNaN(decision) )
-    {
-        Calc.textContent += " * "
-    }
+    Calc.textContent += " * ";
 }
 
 
@@ -93,13 +85,11 @@ multiply.onclick = function()
 
 One.onclick = function()
 {
-    if(Calc.textContent == 0)
+    if(Calc.textContent == "0")
     {
         Calc.textContent = "";
     }
     Calc.textContent += "1";
-    decision = Calc.textContent;
-    
 
 }
 
@@ -110,8 +100,6 @@ Two.onclick = function()
         Calc.textContent = "";
     }    
     Calc.textContent += 2;
-    decision = Calc.textContent;
-    
 }
 
 Three.onclick = function()
@@ -121,8 +109,6 @@ Three.onclick = function()
         Calc.textContent = "";
     }
     Calc.textContent += 3;
-     decision = Calc.textContent;
-    
 }
 
 Four.onclick = function()
@@ -132,8 +118,6 @@ Four.onclick = function()
         Calc.textContent = "";
     }
     Calc.textContent += 4;
-    decision = Calc.textContent;
-    
 }
 
 Five.onclick = function()
@@ -143,8 +127,6 @@ Five.onclick = function()
         Calc.textContent = "";
     }
     Calc.textContent += 5;
-    decision = Calc.textContent;
-   
 }
 
 Six.onclick = function()
@@ -154,8 +136,6 @@ Six.onclick = function()
         Calc.textContent = "";
     }
     Calc.textContent += 6;
-    decision = Calc.textContent;
-    
 }
 
 Seven.onclick = function()
@@ -165,8 +145,6 @@ Seven.onclick = function()
         Calc.textContent = "";
     }
     Calc.textContent += 7;
-    decision = Calc.textContent;
-    
 }
 
 Eight.onclick = function()
@@ -176,8 +154,6 @@ Eight.onclick = function()
         Calc.textContent = "";
     }
     Calc.textContent += 8;
-    decision = Calc.textContent;
-   
 }
 
 Nine.onclick = function()
@@ -187,8 +163,6 @@ Nine.onclick = function()
         Calc.textContent = "";
     }
     Calc.textContent += 9;
-    decision = Calc.textContent;
-    
 }
 Zero.onclick = function()
 {
@@ -197,17 +171,10 @@ Zero.onclick = function()
         Calc.textContent = "";
     }
     Calc.textContent += 0;
-    decision = Calc.textContent;
-   
 }
 
 clear.onclick = function()
 {
-    Calc.textContent = "";
+    Calc.textContent = 0;
    
 }
-
-
-
-
-
