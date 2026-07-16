@@ -22,12 +22,45 @@ Equals.onclick = function()
 {
     let expression = Calc.textContent;
     let numbers = expression.split(" ");
-    let firstNum = Number(numbers[0]);
+    
+    
+
 
     if(numbers.at(-1) && numbers.at(-1) !== "+" && numbers.at(-1) !== "-" && numbers.at(-1) !== "*" && numbers.at(-1) !== "/")
     {
+
+        
+                
+                
+            for(let j = 0; j < numbers.length; j++)
+            {
+                if(numbers[j] == "*" || numbers[j] == "/")  
+             {
+                let result;
+                let num1 = Number(numbers[j-1]);
+                let num2 = Number(numbers[j+1]);
+                if(numbers[j] == "*")
+                {
+                        result = (num1 * num2);
+                }
+                else
+                {
+                    result = (num1 / num2);
+                    
+                }
+                numbers.splice(j-1,3,result);
+                    
+                    j = 0;
+
+            }
+            }
+        
+
+        let firstNum = Number(numbers[0]);
+
     for(let i = 1; i < numbers.length; i++)
     {
+        
         if(numbers[i] == "+")
         {
             firstNum += Number(numbers[i + 1]);
@@ -36,17 +69,9 @@ Equals.onclick = function()
         {
             firstNum -= Number(numbers[i + 1]);
         }
-        if(numbers[i] == "*")
-        {
-            firstNum *= Number(numbers[i + 1]);
-        }
-        if(numbers[i] == "/")
-        {
-            firstNum /= Number(numbers[i + 1]);
-        }
-        
-        
+         
     }
+    
         Calc.textContent = firstNum;
     }
     else
